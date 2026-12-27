@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SHRI ji Dental">
+    <meta name="theme-color" content="#0f766e">
+    <title>SHRI ji Dental Clinic</title>
+
+    <style>
+        /* ==================== DESIGN TOKENS & THEME ==================== */
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --card-soft: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #0f766e;
+            --accent-2: #0d9488;
+            --accent-soft: #ccfbf1;
+            --accent-text: #0f766e;
+            --danger: #e11d48;
+            --danger-soft: #ffe4e6;
+            --success: #059669;
+            --success-soft: #d1fae5;
+            --warn: #d97706;
+            --warn-soft: #fef3c7;
+            --sky: #0284c7;
+            --sky-soft: #e0f2fe;
+            --glass: rgba(255, 255, 255, 0.88);
+            --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --card: #111827;
+            --card-soft: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #1f2937;
+            --accent: #14b8a6;
+            --accent-2: #0d9488;
+            --accent-soft: rgba(20, 184, 166, 0.16);
+            --accent-text: #2dd4bf;
+            --danger: #fb7185;
+            --danger-soft: rgba(244, 63, 94, 0.18);
+            --success: #34d399;
+            --success-soft: rgba(16, 185, 129, 0.18);
+            --warn: #fbbf24;
+            --warn-soft: rgba(245, 158, 11, 0.18);
+            --sky: #38bdf8;
+            --sky-soft: rgba(56, 189, 248, 0.18);
+            --glass: rgba(17, 24, 39, 0.88);
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button, a.btn {
+            cursor: pointer;
+            border: none;
+            background: none;
+            text-decoration: none;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+        button:active, a.btn:active { transform: scale(0.96); }
+
+        /* ==================== APP SHELL & SAFE AREAS ==================== */
+        #app-shell {
+            max-width: 520px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg);
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+        }
+
+        main {
+            padding-bottom: calc(96px + env(safe-area-inset-bottom, 12px));
+        }
+
+        .hero-header {
+            background: linear-gradient(145deg, #0f766e 0%, #0d9488 55%, #0369a1 100%);
+            color: #fff;
+            padding: calc(env(safe-area-inset-top, 12px) + 14px) 16px 34px;
+            border-radius: 0 0 28px 28px;
+            box-shadow: 0 6px 20px rgba(15, 118, 110, 0.25);
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: calc(env(safe-area-inset-top, 12px) + 10px) 16px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ==================== BOTTOM NAVIGATION ==================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 520px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            padding: 8px 6px calc(env(safe-area-inset-bottom, 12px) + 6px);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            z-index: 30;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 4px 2px;
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .nav-item.active { color: var(--accent-text); }
+        .nav-item svg { width: 21px; height: 21px; }
+
+        /* ==================== LAYOUT & CARDS ==================== */
+        .px { padding-left: 16px; padding-right: 16px; }
+        .mt-1 { margin-top: 4px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-3 { margin-top: 12px; }
+        .mt-4 { margin-top: 16px; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .flex { display: flex; }
+        .flex-col { display: flex; flex-direction: column; }
+        .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .gap-1 { gap: 4px; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .min-w-0 { min-width: 0; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hidden { display: none !important; }
+        .w-full { width: 100%; }
+
+        /* ==================== TYPOGRAPHY & BADGES ==================== */
+        .title-lg { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+        .title-md { font-size: 15px; font-weight: 700; }
+        .title-sm { font-size: 13px; font-weight: 700; }
+        .text-xs { font-size: 11px; color: var(--muted); }
+        .text-sm { font-size: 13px; }
+        .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .badge-teal { background: var(--accent-soft); color: var(--accent-text); }
+        .badge-danger { background: var(--danger-soft); color: var(--danger); }
+        .badge-success { background: var(--success-soft); color: var(--success); }
+        .badge-warn { background: var(--warn-soft); color: var(--warn); }
+        .badge-sky { background: var(--sky-soft); color: var(--sky); }
+        .badge-muted { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
+
+        /* ==================== BUTTONS & INPUTS ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-soft { background: var(--card-soft); color: var(--text); border: 1px solid var(--border); }
+        .btn-glass { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.24); backdrop-filter: blur(8px); }
+
+        .input, .select, .textarea {
+            width: 100%;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+        /* Segmented Control */
+        .segmented {
+            display: flex;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            padding: 3px;
+            border-radius: 12px;
+            gap: 3px;
+        }
+        .seg-btn {
+            flex: 1;
+            padding: 6px 4px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .seg-btn.active {
+            background: var(--card);
+            color: var(--accent-text);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+
+        /* Chips */
+        .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        /* ==================== MODALS & FULL-SCREEN PROFILE ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(4px);
+            z-index: 60;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .modal-sheet {
+            background: var(--card);
+            width: 100%;
+            max-width: 520px;
+            max-height: 92vh;
+            border-radius: 26px 26px 0 0;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .modal-header {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .modal-body {
+            padding: 16px 18px calc(100px + env(safe-area-inset-bottom, 16px));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        #profile-sheet {
+            position: fixed;
+            inset: 0;
+            max-width: 520px;
+            margin: 0 auto;
+            background: var(--bg);
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+        }
+        #profile-scroll {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 14px 16px calc(36px + env(safe-area-inset-bottom, 12px));
+        }
+
+        /* ==================== TOOTH CHART ==================== */
+        .tooth-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .tooth-btn {
+            padding: 7px 2px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            text-align: center;
+        }
+        .t-Healthy { background: var(--card); border-color: var(--border); color: var(--text); }
+        .t-Caries { background: #ffe4e6; border-color: #fb7185; color: #9f1239; }
+        .t-RCT { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+        .t-Crown { background: #f3e8ff; border-color: #a855f7; color: #6b21a8; }
+        .t-Filling { background: #e0f2fe; border-color: #38bdf8; color: #075985; }
+        .t-Extraction { background: #e11d48; border-color: #be123c; color: #ffffff; }
+        .t-Missing { background: #334155; border-color: #1e293b; color: #ffffff; }
+        .t-Implant { background: #ccfbf1; border-color: #14b8a6; color: #115e59; }
+
+        /* ==================== PIN LOCK SCREEN ==================== */
+        #pin-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: linear-gradient(155deg, #0f766e 0%, #115e59 50%, #0f172a 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); transition: 0.15s; }
+        .pin-dot.filled { background: #fff; border-color: #fff; transform: scale(1.15); }
+        .pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; }
+        .pin-key {
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==================== TOAST, BARS & PHOTOS ==================== */
+        #toast {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 12px) + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 120;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .bar-track { width: 100%; height: 7px; background: var(--card-soft); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+        .bar-fill { height: 100%; border-radius: 99px; }
+
+        .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .photo-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+        .photo-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+
+        /* ==================== PRINT STYLES ==================== */
+        #print-area { display: none; }
+        @media print {
+            body { background: #fff !important; color: #000 !important; }
+            #app-shell, #profile-sheet, #pin-screen, #toast, .modal-backdrop { display: none !important; }
+            #print-area {
+                display: block !important;
+                padding: 12px;
+                color: #000;
+                background: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRINTABLE LETTERHEAD -->
+    <div id="print-area"></div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden"></div>
+
+    <!-- PIN LOCK SCREEN -->
+    <div id="pin-screen" class="hidden">
+        <div style="width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 5 0 3 1.5 5 2 8 .5 2.5 1 5 2.5 5s1.8-3 2.5-5c.4-1 1.6-1 2 0 .7 2 1 5 2.5 5s2-2.5 2.5-5c.5-3 2-5 2-8 0-3-1.5-5-4-5-1.5 0-2.5.8-4 .8S8.5 3 7 3z"/></svg>
+        </div>
+        <h2 id="pin-clinic-title" style="font-size:20px;font-weight:800;">SHRI ji Dental Clinic</h2>
+        <p style="font-size:12px;opacity:0.85;margin-top:4px;margin-bottom:20px;">Enter 4-digit PIN to unlock</p>
+        <div id="pin-dots" class="flex" style="gap:14px;margin-bottom:10px;">
+            <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <p id="pin-err" style="height:18px;font-size:12px;color:#fda4af;margin-bottom:14px;"></p>
+        <div class="pin-pad">
+            <button type="button" class="pin-key" data-action="pin-key" data-val="1">1</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="2">2</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="3">3</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="4">4</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="5">5</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="6">6</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="7">7</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="8">8</button>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="9">9</button>
+            <div></div>
+            <button type="button" class="pin-key" data-action="pin-key" data-val="0">0</button>
+            <button type="button" class="pin-key" data-action="pin-back" style="font-size:18px;">⌫</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-shell">
+        <main>
+            <!-- ==================== TAB 1: HOME ==================== -->
+            <section id="tab-home" class="tab-view">
+                <header class="hero-header">
+                    <div class="flex-between">
+                        <div class="min-w-0">
+                            <h1 id="hdr-clinic" class="title-lg truncate">SHRI ji Dental Clinic</h1>
+                            <p id="hdr-doc" style="font-size:12px;opacity:0.9;margin-top:2px;">Dr. Pradeep Bhardwaj</p>
+                            <p id="hdr-date" style="font-size:11px;opacity:0.75;margin-top:2px;"></p>
+                        </div>
+                        <div class="flex gap-1">
+                            <button type="button" data-action="toggle-theme" class="btn btn-sm btn-glass" id="btn-theme" aria-label="Toggle Theme"></button>
+                            <button type="button" data-action="lock-app" class="btn btn-sm btn-glass hidden" id="btn-lock"></button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- 4 KPI Cards -->
+                <div class="px" style="margin-top:-20px;">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="text-xs">Today's Appts</div>
+                            <div id="kpi-appts" style="font-size:24px;font-weight:800;margin-top:4px;">0</div>
+                        </div>
+                        <div class="card">
+                            <div class="text-xs">Pending Dues</div>
+                            <div id="kpi-dues" style="font-size:20px;font-weight:800;color:var(--warn);margin-top:4px;" class="truncate">₹0</div>
+                        </div>
+                        <div class="card">
+                            <div class="text-xs">This Month Collection</div>
+                            <div id="kpi-col" style="font-size:18px;font-weight:800;color:var(--success);margin-top:4px;" class="truncate">₹0</div>
+                        </div>
+                        <div class="card">
+                            <div class="text-xs">Net Profit</div>
+                            <div id="kpi-profit" style="font-size:18px;font-weight:800;color:var(--accent-text);margin-top:4px;" class="truncate">₹0</div>
+                            <div id="kpi-exp-sub" class="text-xs mt-1 truncate">Exp: ₹0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Lab Alert Strip -->
+                <div id="home-lab-strip" class="px mt-3"></div>
+
+                <!-- Quick Actions -->
+                <div class="px mt-4">
+                    <div class="section-label">Quick Actions</div>
+                    <div class="grid-4">
+                        <button type="button" data-action="open-patient-modal" class="card flex-center" style="flex-direction:column;gap:6px;padding:12px 6px;">
+                            <span class="badge badge-teal" style="padding:7px 9px;">+Pt</span>
+                            <span style="font-size:11px;font-weight:700;">Patient</span>
+                        </button>
+                        <button type="button" data-action="open-appt-modal" class="card flex-center" style="flex-direction:column;gap:6px;padding:12px 6px;">
+                            <span class="badge badge-sky" style="padding:7px 9px;">+Ap</span>
+                            <span style="font-size:11px;font-weight:700;">Appt</span>
+                        </button>
+                        <button type="button" data-action="open-payment-modal" class="card flex-center" style="flex-direction:column;gap:6px;padding:12px 6px;">
+                            <span class="badge badge-success" style="padding:7px 9px;">+₹</span>
+                            <span style="font-size:11px;font-weight:700;">Payment</span>
+                        </button>
+                        <button type="button" data-action="open-expense-modal" class="card flex-center" style="flex-direction:column;gap:6px;padding:12px 6px;">
+                            <span class="badge badge-danger" style="padding:7px 9px;">-₹</span>
+                            <span style="font-size:11px;font-weight:700;">Expense</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Today's Appointments -->
+                <div class="px mt-4">
+                    <div class="flex-between mb-2">
+                        <span class="title-sm">Today's Appointments</span>
+                        <button type="button" data-action="switch-tab" data-tab="appointments" style="font-size:12px;font-weight:700;color:var(--accent-text);">View All</button>
+                    </div>
+                    <div id="home-schedule" class="flex-col gap-2"></div>
+                </div>
+
+                <!-- Quick Backup -->
+                <div class="px mt-4">
+                    <div class="card flex-between">
+                        <div>
+                            <div class="title-sm">Quick Data Backup</div>
+                            <div id="last-backup-lbl" class="text-xs mt-1">Save a safe JSON copy on your iPhone</div>
+                        </div>
+                        <button type="button" data-action="export-json" class="btn btn-sm btn-primary">Backup JSON</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: PATIENTS ==================== -->
+            <section id="tab-patients" class="tab-view hidden">
+                <div class="sticky-header">
+                    <div class="flex-between mb-2">
+                        <h1 class="title-lg">Patients</h1>
+                        <button type="button" data-action="open-patient-modal" class="btn btn-sm btn-primary">+ Add</button>
+                    </div>
+                    <input id="pt-search" class="input mb-2" type="search" placeholder="Search Name, Phone, or Case ID...">
+                    <div class="chips" id="pt-chips">
+                        <button type="button" class="chip active" data-action="set-pt-filter" data-val="all">All</button>
+                        <button type="button" class="chip" data-action="set-pt-filter" data-val="dues">Pending Dues</button>
+                    </div>
+                </div>
+                <div id="patients-list" class="px mt-3 flex-col gap-2"></div>
+            </section>
+
+            <!-- ==================== TAB 3: APPOINTMENTS ==================== -->
+            <section id="tab-appointments" class="tab-view hidden">
+                <div class="sticky-header">
+                    <div class="flex-between mb-2">
+                        <h1 class="title-lg">Appointments</h1>
+                        <button type="button" data-action="open-appt-modal" class="btn btn-sm btn-primary">+ New Appt</button>
+                    </div>
+                    <div class="segmented mb-2" id="appt-segs">
+                        <button type="button" class="seg-btn active" data-action="set-appt-filter" data-val="today">Today</button>
+                        <button type="button" class="seg-btn" data-action="set-appt-filter" data-val="upcoming">Upcoming</button>
+                        <button type="button" class="seg-btn" data-action="set-appt-filter" data-val="completed">Completed</button>
+                        <button type="button" class="seg-btn" data-action="set-appt-filter" data-val="all">All</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="appt-date-filter" class="input" type="date" style="padding:7px 10px;font-size:12px;">
+                        <button type="button" id="appt-date-clear" data-action="clear-appt-date" class="btn btn-sm btn-soft hidden">Clear</button>
+                    </div>
+                </div>
+                <div id="appointments-list" class="px mt-3 flex-col gap-2"></div>
+            </section>
+
+            <!-- ==================== TAB 4: ACCOUNTS ==================== -->
+            <section id="tab-accounts" class="tab-view hidden">
+                <div class="sticky-header">
+                    <div class="flex-between mb-2">
+                        <h1 class="title-lg">Accounts</h1>
+                        <div class="flex gap-1">
+                            <button type="button" data-action="open-payment-modal" class="btn btn-sm btn-success">+ Pay</button>
+                            <button type="button" data-action="open-expense-modal" class="btn btn-sm btn-danger">+ Exp</button>
+                        </div>
+                    </div>
+                    <div class="segmented mb-2" id="acc-period-segs">
+                        <button type="button" class="seg-btn active" data-action="set-acc-period" data-val="this_month">This Month</button>
+                        <button type="button" class="seg-btn" data-action="set-acc-period" data-val="last_month">Last Month</button>
+                        <button type="button" class="seg-btn" data-action="set-acc-period" data-val="all">All Time</button>
+                    </div>
+                    <div class="segmented" id="acc-sub-segs">
+                        <button type="button" class="seg-btn active" data-action="set-acc-sub" data-val="income">Income</button>
+                        <button type="button" class="seg-btn" data-action="set-acc-sub" data-val="expenses">Expenses</button>
+                    </div>
+                </div>
+                <div class="px mt-3 flex-col gap-3">
+                    <div id="acc-summary" class="card"></div>
+                    <div id="acc-breakdown" class="card"></div>
+                    <div id="acc-list" class="flex-col gap-2"></div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: MORE (LAB, SETTINGS, SECURITY, BACKUP) ==================== -->
+            <section id="tab-more" class="tab-view hidden">
+                <div class="sticky-header">
+                    <div class="flex-between mb-2">
+                        <h1 class="title-lg">Lab & More</h1>
+                        <button type="button" data-action="open-lab-modal" class="btn btn-sm btn-primary">+ Lab Job</button>
+                    </div>
+                    <div class="segmented" id="more-segs">
+                        <button type="button" class="seg-btn active" data-action="set-more-sub" data-val="lab">Dental Lab</button>
+                        <button type="button" class="seg-btn" data-action="set-more-sub" data-val="settings">Settings & Backup</button>
+                    </div>
+                </div>
+                <div id="more-lab-view" class="px mt-3 flex-col gap-2"></div>
+                <div id="more-settings-view" class="px mt-3 flex-col gap-3 hidden"></div>
+            </section>
+        </main>
+
+        <!-- FIXED 5-TAB BOTTOM NAVIGATION -->
+        <nav class="bottom-nav" id="bottom-nav"></nav>
+    </div>
+
+    <!-- ==================== FULL-SCREEN PATIENT PROFILE ==================== -->
+    <div id="profile-sheet" class="hidden">
+        <div class="sticky-header">
+            <div class="flex-between">
+                <button type="button" data-action="close-profile" class="btn btn-sm btn-soft">← Back</button>
+                <div class="flex gap-1">
+                    <button type="button" data-action="edit-active-patient" class="btn btn-sm btn-soft">Edit</button>
+                    <button type="button" data-action="delete-active-patient" class="btn btn-sm" style="background:var(--danger-soft);color:var(--danger);">Delete</button>
+                </div>
+            </div>
+            <div class="flex-between mt-2">
+                <div class="min-w-0">
+                    <h2 id="prof-name" class="title-md truncate"></h2>
+                    <p id="prof-meta" class="text-xs"></p>
+                </div>
+                <span id="prof-due" class="badge"></span>
+            </div>
+            <div id="prof-med-alerts" class="flex gap-1 mt-2" style="flex-wrap:wrap;"></div>
+            <div class="grid-2 mt-2">
+                <a id="prof-call" href="#" class="btn btn-sm" style="background:var(--sky-soft);color:var(--sky);">📞 Call</a>
+                <a id="prof-wa" href="#" target="_blank" rel="noopener noreferrer" data-action="wa-link" class="btn btn-sm" style="background:var(--success-soft);color:var(--success);">💬 WhatsApp</a>
+            </div>
+            <div class="segmented mt-2" id="prof-segs">
+                <button type="button" class="seg-btn active" data-action="set-prof-tab" data-val="chart">Tooth Chart</button>
+                <button type="button" class="seg-btn" data-action="set-prof-tab" data-val="treatments">Treatments</button>
+                <button type="button" class="seg-btn" data-action="set-prof-tab" data-val="rx">Rx</button>
+                <button type="button" class="seg-btn" data-action="set-prof-tab" data-val="payments">Payments</button>
+                <button type="button" class="seg-btn" data-action="set-prof-tab" data-val="photos">Photos</button>
+            </div>
+        </div>
+        <div id="profile-scroll"></div>
+    </div>
+
+    <!-- ==================== REUSABLE MODAL ==================== -->
+    <div id="modal-root" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="modal-title" class="title-md"></h3>
+                <button type="button" data-action="close-modal" class="btn btn-sm btn-soft">✕</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        'use strict';
+
+        /* ==================== 1. SAFE STORAGE HELPER ==================== */
+        const STORAGE_KEY = 'shri_ji_dental_pwa_v4';
+        let memoryStore = {};
+        const SafeStorage = {
+            get(key) {
+                try {
+                    const val = window.localStorage.getItem(key);
+                    return val !== null ? val : (memoryStore[key] ?? null);
+                } catch (e) {
+                    return memoryStore[key] ?? null;
+                }
+            },
+            set(key, val) {
+                memoryStore[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+        };
+
+        /* ==================== 2. DYNAMIC iOS ICON & MANIFEST ==================== */
+        try {
+            const c = document.createElement('canvas');
+            c.width = 180; c.height = 180;
+            const ctx = c.getContext('2d');
+            if (ctx) {
+                const grad = ctx.createLinearGradient(0, 0, 180, 180);
+                grad.addColorStop(0, '#0f766e');
+                grad.addColorStop(1, '#0d9488');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 180, 180);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.moveTo(60, 42);
+                ctx.bezierCurveTo(38, 42, 30, 62, 34, 88);
+                ctx.bezierCurveTo(38, 114, 48, 146, 62, 146);
+                ctx.bezierCurveTo(72, 146, 76, 120, 90, 120);
+                ctx.bezierCurveTo(104, 120, 108, 146, 118, 146);
+                ctx.bezierCurveTo(132, 146, 142, 114, 146, 88);
+                ctx.bezierCurveTo(150, 62, 142, 42, 120, 42);
+                ctx.bezierCurveTo(106, 42, 98, 50, 90, 50);
+                ctx.bezierCurveTo(82, 50, 74, 42, 60, 42);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#0f766e';
+                ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('SJ', 90, 86);
+
+                const iconUrl = c.toDataURL('image/png');
+                const appleIcon = document.createElement('link');
+                appleIcon.rel = 'apple-touch-icon';
+                appleIcon.sizes = '180x180';
+                appleIcon.href = iconUrl;
+                document.head.appendChild(appleIcon);
+
+                const favIcon = document.createElement('link');
+                favIcon.rel = 'icon';
+                favIcon.href = iconUrl;
+                document.head.appendChild(favIcon);
+
+                const manifest = {
+                    name: 'SHRI ji Dental Clinic',
+                    short_name: 'SHRI ji Dental',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0f766e',
+                    theme_color: '#0f766e',
+                    icons: [{ src: iconUrl, sizes: '180x180', type: 'image/png' }]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                const manLink = document.createElement('link');
+                manLink.rel = 'manifest';
+                manLink.href = URL.createObjectURL(blob);
+                document.head.appendChild(manLink);
+            }
+        } catch (e) {
+            /* Safe fallback if canvas/manifest is restricted */
+        }
+
+        /* ==================== 3. INLINE SVG ICONS & CONSTANTS ==================== */
+        const ICONS = {
+            home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+            patients: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>',
+            appointments: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+            accounts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12M6 9h12M14 4c0 5-4 7-8 7l8 9"/></svg>',
+            more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>',
+            sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+            moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+            lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+        };
+
+        const MED_HISTORY_OPTS = ['Diabetes', 'High BP', 'Heart Disease', 'Asthma', 'Drug Allergy', 'Blood Thinners', 'Pregnancy'];
+
+        const TOOTH_CONDITIONS = [
+            { id: 'Healthy', label: 'Healthy' },
+            { id: 'Caries', label: 'Caries' },
+            { id: 'RCT', label: 'RCT' },
+            { id: 'Crown', label: 'Crown/Bridge' },
+            { id: 'Filling', label: 'Filling' },
+            { id: 'Extraction', label: 'Extraction' },
+            { id: 'Missing', label: 'Missing' },
+            { id: 'Implant', label: 'Implant' }
+        ];
+
+        const RX_PRESETS = [
+            { name: 'Tab Amoxyclav 625mg', dose: 'BD x 5d', note: 'After Meal' },
+            { name: 'Tab Zerodol-SP', dose: 'BD x 5d', note: 'After Meal' },
+            { name: 'Tab Ketorol-DT', dose: 'SOS', note: 'Dissolve in water' },
+            { name: 'Cap Pan-40', dose: 'OD AC x 5d', note: 'Before Breakfast' },
+            { name: 'Tab Metrogyl 400mg', dose: 'TDS x 5d', note: 'After Meal' },
+            { name: 'Chlorhexidine Mouthwash', dose: 'BD', note: 'Rinse for 30 sec' }
+        ];
+
+        const EXPENSE_CATS = ['Dental Supplies', 'Lab Charges', 'Rent', 'Electricity', 'Staff Salary', 'Misc'];
+
+        /* ==================== 4. HELPERS & DEFAULT DATA ==================== */
+        function todayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function addDays(n) {
+            const d = new Date();
+            d.setDate(d.getDate() + n);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function esc(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function inr(n) {
+            return '₹' + (Number(n) || 0).toLocaleString('en-IN');
+        }
+
+        function uid(prefix) {
+            return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        }
+
+        function waUrl(phone, text) {
+            const digits = String(phone || '').replace(/\D/g, '');
+            const formatted = digits.length === 10 ? '91' + digits : digits;
+            return 'https://wa.me/' + formatted + '?text=' + encodeURIComponent(text || '');
+        }
+
+        let toastTimer = null;
+        function showToast(msg, isErr) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.style.background = isErr ? '#e11d48' : '#0f172a';
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+
+        function copyText(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (successMsg) showToast(successMsg);
+                return true;
+            } catch (e) {
+                if (successMsg) showToast('Could not copy text', true);
+                return false;
+            }
+        }
+
+        function defaultData() {
+            const t = todayStr();
+            return {
+                settings: {
+                    clinicName: 'SHRI ji Dental Clinic',
+                    doctorName: 'Dr. Pradeep Bhardwaj',
+                    regNo: 'A-18214',
+                    address: 'Shop No. 4, Main Stand, Rama Vihar, Rohini Sector 38, Delhi - 110081',
+                    phone: '9717121533',
+                    pin: '',
+                    darkMode: false,
+                    lastBackupAt: ''
+                },
+                patients: [
+                    {
+                        id: 'pt_101',
+                        caseId: 'SJ-101',
+                        name: 'Sandeep',
+                        phone: '9717121533',
+                        age: '38',
+                        gender: 'Male',
+                        medicalHistory: ['Diabetes'],
+                        notes: 'Mild sensitivity in lower right molar.',
+                        toothChart: { '46': { status: 'RCT', note: 'Single sitting RCT completed' } },
+                        treatments: [
+                            { id: 'tr_101', procedure: 'RCT', tooth: '46', date: t, status: 'In Progress', fee: 1000 }
+                        ],
+                        prescriptions: [
+                            { id: 'rx_101', date: t, medicines: [RX_PRESETS[0], RX_PRESETS[1], RX_PRESETS[3]], advice: 'Warm saline gargles twice daily.' }
+                        ],
+                        photos: []
+                    },
+                    {
+                        id: 'pt_102',
+                        caseId: 'SJ-102',
+                        name: 'Priya Sharma',
+                        phone: '9811223344',
+                        age: '32',
+                        gender: 'Female',
+                        medicalHistory: ['High BP'],
+                        notes: 'Routine scaling and composite restoration.',
+                        toothChart: { '11': { status: 'Filling', note: 'Composite filling done' } },
+                        treatments: [
+                            { id: 'tr_102', procedure: 'Scaling & Polishing', tooth: '', date: t, status: 'Done', fee: 1500 }
+                        ],
+                        prescriptions: [],
+                        photos: []
+                    }
+                ],
+                appointments: [
+                    { id: 'ap_101', patientId: 'pt_101', patientName: 'Sandeep', phone: '9717121533', date: t, time: '11:00', note: 'RCT #46 Follow-up', status: 'Scheduled' },
+                    { id: 'ap_102', patientId: 'pt_102', patientName: 'Priya Sharma', phone: '9811223344', date: t, time: '17:30', note: 'Scaling Checkup', status: 'Scheduled' }
+                ],
+                payments: [
+                    { id: 'py_101', patientId: 'pt_102', patientName: 'Priya Sharma', amount: 1500, mode: 'UPI', date: t, note: 'Scaling Paid' }
+                ],
+                expenses: [
+                    { id: 'ex_101', title: 'Composite & Gloves', category: 'Dental Supplies', amount: 850, date: t, note: 'Monthly stock' }
+                ],
+                labCases: [
+                    { id: 'lb_101', patientName: 'Sandeep', labName: 'Rohini Dental Lab', workType: 'Zirconia Crown', tooth: '46', shade: 'A2', cost: 1600, expectedDate: addDays(3), status: 'Sent', loggedToExpense: false }
+                ]
+            };
+        }
+
+        function loadDB() {
+            const raw = SafeStorage.get(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.settings && Array.isArray(parsed.patients)) {
+                        return parsed;
+                    }
+                } catch (e) {}
+            }
+            const fresh = defaultData();
+            SafeStorage.set(STORAGE_KEY, JSON.stringify(fresh));
+            return fresh;
+        }
+
+        let db = loadDB();
+        function saveDB() {
+            const ok = SafeStorage.set(STORAGE_KEY, JSON.stringify(db));
+            if (!ok) showToast('Saved in session (browser storage restricted)', false);
+        }
+
+        const ui = {
+            tab: 'home',
+            ptFilter: 'all',
+            apptFilter: 'today',
+            accPeriod: 'this_month',
+            accSub: 'income',
+            moreSub: 'lab',
+            activePtId: null,
+            profTab: 'chart',
+            chartType: 'adult',
+            pinUnlocked: false,
+            pinBuffer: '',
+            draftRx: [],
+            pickedToothStatus: 'Healthy',
+            lastPreviewText: ''
+        };
+
+        function ptFin(pt) {
+            const billed = (pt.treatments || []).reduce((s, t) => s + (Number(t.fee) || 0), 0);
+            const paid = db.payments.filter(p => p.patientId === pt.id).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+            return { billed, paid, pending: Math.max(0, billed - paid) };
+        }
+
+        function inPeriod(dateStr, period) {
+            if (!dateStr || period === 'all') return true;
+            const now = new Date();
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length < 2) return true;
+            const [y, m] = parts;
+            if (period === 'this_month') return y === now.getFullYear() && m === (now.getMonth() + 1);
+            if (period === 'last_month') {
+                const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+                return y === prev.getFullYear() && m === (prev.getMonth() + 1);
+            }
+            return true;
+        }
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', db.settings.darkMode ? 'dark' : 'light');
+            const btn = document.getElementById('btn-theme');
+            if (btn) btn.innerHTML = db.settings.darkMode ? ICONS.sun : ICONS.moon;
+        }
+
+        /* ==================== 5. MODAL & NAVIGATION ==================== */
+        function openModal(title, html) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal-root').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-root').classList.add('hidden');
+        }
+
+        function renderNav() {
+            const tabs = [
+                { id: 'home', label: 'Home', icon: ICONS.home },
+                { id: 'patients', label: 'Patients', icon: ICONS.patients },
+                { id: 'appointments', label: 'Appts', icon: ICONS.appointments },
+                { id: 'accounts', label: 'Accounts', icon: ICONS.accounts },
+                { id: 'more', label: 'More', icon: ICONS.more }
+            ];
+            document.getElementById('bottom-nav').innerHTML = tabs.map(t => `
+                <button type="button" class="nav-item ${ui.tab === t.id ? 'active' : ''}" data-action="switch-tab" data-tab="${t.id}">
+                    ${t.icon}<span>${t.label}</span>
+                </button>`).join('');
+        }
+
+        function switchTab(id) {
+            ui.tab = id;
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + id);
+            if (target) target.classList.remove('hidden');
+            renderNav();
+            renderAll();
+            window.scrollTo(0, 0);
+        }
+
+        /* ==================== 6. PIN LOCK ==================== */
+        function showPinScreen() {
+            ui.pinBuffer = '';
+            updatePinDots();
+            document.getElementById('pin-clinic-title').textContent = db.settings.clinicName;
+            document.getElementById('pin-err').textContent = '';
+            document.getElementById('pin-screen').classList.remove('hidden');
+        }
+
+        function updatePinDots() {
+            const dots = document.getElementById('pin-dots').children;
+            for (let i = 0; i < 4; i++) {
+                dots[i].classList.toggle('filled', i < ui.pinBuffer.length);
+            }
+        }
+
+        /* ==================== 7. RENDER HOME ==================== */
+        function renderHome() {
+            const t = todayStr();
+            document.getElementById('hdr-clinic').textContent = db.settings.clinicName;
+            document.getElementById('hdr-doc').textContent = db.settings.doctorName;
+            document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+
+            const lockBtn = document.getElementById('btn-lock');
+            if (db.settings.pin) {
+                lockBtn.classList.remove('hidden');
+                lockBtn.innerHTML = ICONS.lock + ' Lock';
+            } else {
+                lockBtn.classList.add('hidden');
+            }
+
+            const todayAppts = db.appointments.filter(a => a.date === t);
+            const totalDues = db.patients.reduce((s, p) => s + ptFin(p).pending, 0);
+            const mCol = db.payments.filter(p => inPeriod(p.date, 'this_month')).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+            const mExp = db.expenses.filter(e => inPeriod(e.date, 'this_month')).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+            document.getElementById('kpi-appts').textContent = todayAppts.length;
+            document.getElementById('kpi-dues').textContent = inr(totalDues);
+            document.getElementById('kpi-col').textContent = inr(mCol);
+            const profEl = document.getElementById('kpi-profit');
+            profEl.textContent = inr(mCol - mExp);
+            profEl.style.color = (mCol - mExp) >= 0 ? 'var(--accent-text)' : 'var(--danger)';
+            document.getElementById('kpi-exp-sub').textContent = 'Exp: ' + inr(mExp);
+
+            const pendLabs = db.labCases.filter(l => l.status !== 'Delivered');
+            const labStrip = document.getElementById('home-lab-strip');
+            if (pendLabs.length) {
+                labStrip.innerHTML = `
+                    <button type="button" data-action="jump-lab" class="card flex-between w-full" style="background:var(--warn-soft);border-color:transparent;text-align:left;">
+                        <div>
+                            <div class="title-sm" style="color:var(--warn);">Pending Lab Work (${pendLabs.length})</div>
+                            <div class="text-xs">${esc(pendLabs[0].patientName)} — ${esc(pendLabs[0].workType)}</div>
+                        </div>
+                        <span style="font-weight:800;color:var(--warn);">→</span>
+                    </button>`;
+            } else {
+                labStrip.innerHTML = '';
+            }
+
+            const sched = document.getElementById('home-schedule');
+            if (!todayAppts.length) {
+                sched.innerHTML = '<div class="card text-xs" style="text-align:center;padding:20px;">No appointments scheduled for today.</div>';
+            } else {
+                sched.innerHTML = todayAppts.map(a => `
+                    <div class="card flex-between">
+                        <div class="min-w-0">
+                            <div class="flex gap-1" style="align-items:center;">
+                                <span class="badge badge-teal">${esc(a.time)}</span>
+                                <span class="title-sm truncate">${esc(a.patientName)}</span>
+                            </div>
+                            <div class="text-xs mt-1 truncate">${esc(a.note || 'Consultation')}</div>
+                        </div>
+                        <button type="button" data-action="cycle-appt" data-id="${esc(a.id)}" class="badge ${apptBadge(a.status)}">${esc(a.status)} ↻</button>
+                    </div>`).join('');
+            }
+
+            const bkLbl = document.getElementById('last-backup-lbl');
+            if (bkLbl) {
+                bkLbl.textContent = db.settings.lastBackupAt ? ('Last backup: ' + db.settings.lastBackupAt.slice(0, 10)) : 'Save a safe JSON copy on your iPhone';
+            }
+        }
+
+        /* ==================== 8. RENDER PATIENTS ==================== */
+        function renderPatients() {
+            const q = (document.getElementById('pt-search')?.value || '').toLowerCase().trim();
+            let list = db.patients.filter(p =>
+                (p.name || '').toLowerCase().includes(q) ||
+                (p.phone || '').toLowerCase().includes(q) ||
+                (p.caseId || '').toLowerCase().includes(q)
+            );
+            if (ui.ptFilter === 'dues') list = list.filter(p => ptFin(p).pending > 0);
+
+            document.querySelectorAll('#pt-chips .chip').forEach(c => {
+                c.classList.toggle('active', c.dataset.val === ui.ptFilter);
+            });
+
+            const el = document.getElementById('patients-list');
+            if (!list.length) {
+                el.innerHTML = '<div class="card text-xs" style="text-align:center;padding:28px;">No patients found.</div>';
+                return;
+            }
+            el.innerHTML = list.map(p => {
+                const fin = ptFin(p);
+                return `
+                    <div class="card" data-action="open-profile" data-id="${esc(p.id)}" style="cursor:pointer;">
+                        <div class="flex-between">
+                            <div class="min-w-0">
+                                <div class="flex gap-1" style="align-items:center;">
+                                    <span class="badge badge-muted">${esc(p.caseId || 'SJ')}</span>
+                                    <span class="title-sm truncate">${esc(p.name)}</span>
+                                </div>
+                                <div class="text-xs mt-1">${esc(p.phone)}${p.age ? ' • ' + esc(p.age) + 'y ' + esc(p.gender || '') : ''}</div>
+                            </div>
+                            <div class="flex gap-1" style="align-items:center;">
+                                ${fin.pending > 0 ? `<span class="badge badge-danger">Due ${inr(fin.pending)}</span>` : `<span class="badge badge-success">Clear</span>`}
+                                <a href="tel:${esc(p.phone)}" data-stop="1" class="btn btn-sm" style="background:var(--sky-soft);color:var(--sky);padding:6px 9px;">📞</a>
+                            </div>
+                        </div>
+                        ${(p.medicalHistory || []).length ? `<div class="flex gap-1 mt-2" style="flex-wrap:wrap;">${p.medicalHistory.map(m => `<span class="badge badge-danger">⚠ ${esc(m)}</span>`).join('')}</div>` : ''}
+                    </div>`;
+            }).join('');
+        }
+
+        function openPatientModal(editId) {
+            const p = editId ? db.patients.find(x => x.id === editId) : null;
+            const nextCase = 'SJ-' + (101 + db.patients.length);
+            openModal(p ? 'Edit Patient' : 'New Patient', `
+                <form data-form="patient" data-edit-id="${esc(editId || '')}" class="flex-col gap-2">
+                    <div class="grid-2">
+                        <div><label class="label">Full Name *</label><input name="name" class="input" required value="${esc(p?.name || '')}"></div>
+                        <div><label class="label">Case ID</label><input name="caseId" class="input" value="${esc(p?.caseId || nextCase)}"></div>
+                    </div>
+                    <div class="grid-3">
+                        <div><label class="label">Phone *</label><input name="phone" class="input" type="tel" required value="${esc(p?.phone || '')}"></div>
+                        <div><label class="label">Age</label><input name="age" class="input" type="number" value="${esc(p?.age || '')}"></div>
+                        <div><label class="label">Gender</label><select name="gender" class="select">${['Male', 'Female', 'Other'].map(g => `<option ${p?.gender === g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+                    </div>
+                    <div>
+                        <label class="label">Medical History</label>
+                        <div class="grid-2">
+                            ${MED_HISTORY_OPTS.map(m => `<label style="display:flex;align-items:center;gap:6px;font-size:12px;background:var(--card-soft);padding:8px;border-radius:10px;border:1px solid var(--border);"><input type="checkbox" name="med" value="${esc(m)}" ${(p?.medicalHistory || []).includes(m) ? 'checked' : ''}> ${esc(m)}</label>`).join('')}
+                        </div>
+                    </div>
+                    <div><label class="label">Clinical Notes</label><textarea name="notes" class="textarea" rows="2">${esc(p?.notes || '')}</textarea></div>
+                    <button type="submit" class="btn btn-primary w-full mt-2">Save Patient</button>
+                </form>`);
+        }
+
+        /* ==================== 9. PATIENT PROFILE (EHR) ==================== */
+        function renderProfile() {
+            const p = db.patients.find(x => x.id === ui.activePtId);
+            if (!p) return;
+            const fin = ptFin(p);
+
+            document.getElementById('prof-name').textContent = `${p.name} (${p.caseId || 'SJ'})`;
+            document.getElementById('prof-meta').textContent = `${p.phone} • ${p.age ? p.age + 'y ' : ''}${p.gender || ''}`;
+            const dueEl = document.getElementById('prof-due');
+            dueEl.textContent = fin.pending > 0 ? 'Due ' + inr(fin.pending) : 'Clear';
+            dueEl.className = 'badge ' + (fin.pending > 0 ? 'badge-danger' : 'badge-success');
+
+            document.getElementById('prof-med-alerts').innerHTML = (p.medicalHistory || []).map(m => `<span class="badge badge-danger">⚠ ${esc(m)}</span>`).join('');
+            document.getElementById('prof-call').href = 'tel:' + p.phone;
+
+            const waMsg = `Hello ${p.name}, greetings from ${db.settings.clinicName} (${db.settings.doctorName}).${fin.pending > 0 ? ' Your pending balance is ' + inr(fin.pending) + '.' : ''}`;
+            const waEl = document.getElementById('prof-wa');
+            waEl.href = waUrl(p.phone, waMsg);
+            waEl.dataset.waText = waMsg;
+
+            document.querySelectorAll('#prof-segs .seg-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.val === ui.profTab);
+            });
+
+            const body = document.getElementById('profile-scroll');
+            if (ui.profTab === 'chart') renderProfChart(p, body);
+            else if (ui.profTab === 'treatments') renderProfTreatments(p, fin, body);
+            else if (ui.profTab === 'rx') renderProfRx(p, body);
+            else if (ui.profTab === 'payments') renderProfPayments(p, fin, body);
+            else if (ui.profTab === 'photos') renderProfPhotos(p, body);
+        }
+
+        function renderProfChart(p, body) {
+            const chart = p.toothChart || {};
+            const quads = ui.chartType === 'adult'
+                ? [
+                    { l: 'Upper Right (Q1)', t: [18, 17, 16, 15, 14, 13, 12, 11] },
+                    { l: 'Upper Left (Q2)', t: [21, 22, 23, 24, 25, 26, 27, 28] },
+                    { l: 'Lower Right (Q4)', t: [48, 47, 46, 45, 44, 43, 42, 41] },
+                    { l: 'Lower Left (Q3)', t: [31, 32, 33, 34, 35, 36, 37, 38] }
+                ]
+                : [
+                    { l: 'Upper Right (Q5)', t: [55, 54, 53, 52, 51] },
+                    { l: 'Upper Left (Q6)', t: [61, 62, 63, 64, 65] },
+                    { l: 'Lower Right (Q8)', t: [85, 84, 83, 82, 81] },
+                    { l: 'Lower Left (Q7)', t: [71, 72, 73, 74, 75] }
+                ];
+
+            const tagged = Object.entries(chart).filter(([_, v]) => v && (v.status !== 'Healthy' || v.note));
+            body.innerHTML = `
+                <div class="card mb-3">
+                    <div class="flex-between mb-2">
+                        <span class="title-sm">FDI Dental Chart</span>
+                        <div class="segmented" style="width:140px;">
+                            <button type="button" class="seg-btn ${ui.chartType === 'adult' ? 'active' : ''}" data-action="set-chart-type" data-val="adult">Adult</button>
+                            <button type="button" class="seg-btn ${ui.chartType === 'child' ? 'active' : ''}" data-action="set-chart-type" data-val="child">Child</button>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        ${quads.map(q => `
+                            <div style="background:var(--card-soft);padding:8px;border-radius:12px;border:1px solid var(--border);">
+                                <div class="text-xs mb-2" style="text-align:center;font-weight:700;">${q.l}</div>
+                                <div class="tooth-grid">
+                                    ${q.t.map(n => {
+                                        const st = chart[n]?.status || 'Healthy';
+                                        return `<button type="button" data-action="open-tooth-modal" data-tooth="${n}" class="tooth-btn t-${esc(st)}">${n}</button>`;
+                                    }).join('')}
+                                </div>
+                            </div>`).join('')}
+                    </div>
+                    <div class="flex gap-1 mt-3" style="flex-wrap:wrap;">
+                        ${TOOTH_CONDITIONS.map(c => `<span class="badge t-${esc(c.id)}" style="border:1px solid var(--border);">${esc(c.label)}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="title-sm mb-2">Tooth Findings</div>
+                    ${tagged.length ? tagged.map(([n, v]) => `
+                        <div class="flex-between mb-1" style="font-size:12px;">
+                            <span><strong>#${esc(n)}</strong> — ${esc(v.status)}${v.note ? ' (' + esc(v.note) + ')' : ''}</span>
+                            <button type="button" data-action="open-tooth-modal" data-tooth="${esc(n)}" style="color:var(--accent-text);font-weight:700;">Edit</button>
+                        </div>`).join('') : '<div class="text-xs">Tap any tooth above to tag Caries, RCT, Crown, etc.</div>'}
+                </div>
+                ${p.notes ? `<div class="card text-xs"><strong>Patient Notes:</strong> ${esc(p.notes)}</div>` : ''}`;
+        }
+
+        function openToothModal(toothNum) {
+            const p = db.patients.find(x => x.id === ui.activePtId);
+            const cur = (p?.toothChart || {})[toothNum] || { status: 'Healthy', note: '' };
+            ui.pickedToothStatus = cur.status;
+            openModal('Tooth #' + toothNum, `
+                <div class="grid-2 mb-3" id="tooth-opt-grid">
+                    ${TOOTH_CONDITIONS.map(c => `<button type="button" data-action="pick-tooth-status" data-val="${esc(c.id)}" class="tooth-btn t-${esc(c.id)}" style="padding:10px;${cur.status === c.id ? 'outline:2px solid var(--accent);' : ''}">${esc(c.label)}</button>`).join('')}
+                </div>
+                <form data-form="tooth" data-tooth="${esc(toothNum)}" class="flex-col gap-2">
+                    <div><label class="label">Clinical Note</label><input name="note" class="input" value="${esc(cur.note || '')}" placeholder="e.g. Deep caries, RCT advised"></div>
+                    <button type="submit" class="btn btn-primary w-full mt-1">Save Tooth Status</button>
+                </form>`);
+        }
+
+        function renderProfTreatments(p, fin, body) {
+            const list = [...(p.treatments || [])].reverse();
+            body.innerHTML = `
+                <div class="card grid-3 mb-3" style="text-align:center;">
+                    <div><div class="text-xs">Billed</div><div class="title-sm">${inr(fin.billed)}</div></div>
+                    <div><div class="text-xs">Paid</div><div class="title-sm" style="color:var(--success);">${inr(fin.paid)}</div></div>
+                    <div><div class="text-xs">Pending</div><div class="title-sm" style="color:var(--danger);">${inr(fin.pending)}</div></div>
+                </div>
+                <div class="grid-2 mb-3">
+                    <button type="button" data-action="open-treatment-modal" class="btn btn-primary">+ Add Procedure</button>
+                    <button type="button" data-action="preview-doc" data-type="estimate" class="btn btn-soft">Estimate Preview</button>
+                </div>
+                ${list.length ? list.map(tr => `
+                    <div class="card mb-2">
+                        <div class="flex-between">
+                            <div>
+                                <div class="flex gap-1" style="align-items:center;">
+                                    <span class="badge badge-teal">${esc(tr.date)}</span>
+                                    ${tr.tooth ? `<span class="badge badge-sky">#${esc(tr.tooth)}</span>` : ''}
+                                </div>
+                                <div class="title-sm mt-1">${esc(tr.procedure)}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="title-sm">${inr(tr.fee)}</div>
+                                <button type="button" data-action="cycle-treatment" data-id="${esc(tr.id)}" class="badge mt-1 ${tr.status === 'Done' ? 'badge-success' : tr.status === 'In Progress' ? 'badge-warn' : 'badge-muted'}">${esc(tr.status)} ↻</button>
+                            </div>
+                        </div>
+                    </div>`).join('') : '<div class="card text-xs" style="text-align:center;padding:20px;">No procedures logged yet.</div>'}`;
+        }
+
+        function openTreatmentModal() {
+            const procs = ['Consultation', 'RCT', 'Zirconia Crown', 'PFM Crown', 'Scaling & Polishing', 'Extraction', 'Composite Filling', 'RPD', 'Implant'];
+            openModal('Add Procedure', `
+                <form data-form="treatment" class="flex-col gap-2">
+                    <div><label class="label">Procedure *</label><input name="procedure" list="proc-list" class="input" required placeholder="e.g. RCT, Scaling..."><datalist id="proc-list">${procs.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
+                    <div class="grid-2">
+                        <div><label class="label">Tooth #</label><input name="tooth" class="input" placeholder="e.g. 46"></div>
+                        <div><label class="label">Date</label><input name="date" class="input" type="date" value="${todayStr()}" required></div>
+                    </div>
+                    <div class="grid-2">
+                        <div><label class="label">Fee (₹) *</label><input name="fee" class="input" type="number" min="0" value="0" required></div>
+                        <div><label class="label">Status</label><select name="status" class="select"><option>Planned</option><option>In Progress</option><option selected>Done</option></select></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full mt-2">Save Procedure</button>
+                </form>`);
+        }
+
+        function renderProfRx(p, body) {
+            const rxs = [...(p.prescriptions || [])].reverse();
+            body.innerHTML = `
+                <button type="button" data-action="open-rx-modal" class="btn btn-primary w-full mb-3">+ New Rx (Prescription)</button>
+                ${rxs.length ? rxs.map(rx => `
+                    <div class="card mb-2">
+                        <div class="flex-between mb-2">
+                            <span class="badge badge-teal">Rx • ${esc(rx.date)}</span>
+                            <button type="button" data-action="preview-doc" data-type="rx" data-id="${esc(rx.id)}" class="btn btn-sm btn-soft">Preview / Share Rx</button>
+                        </div>
+                        ${(rx.medicines || []).map(m => `<div style="font-size:12px;margin-bottom:4px;">• <strong>${esc(m.name)}</strong> (${esc(m.dose)}${m.note ? ', ' + esc(m.note) : ''})</div>`).join('')}
+                        ${rx.advice ? `<div class="text-xs mt-2">Advice: ${esc(rx.advice)}</div>` : ''}
+                    </div>`).join('') : '<div class="card text-xs" style="text-align:center;padding:20px;">No prescriptions saved yet.</div>'}`;
+        }
+
+        function openRxModal() {
+            ui.draftRx = [];
+            openModal('New Prescription (Rx)', `
+                <div class="section-label">One-Tap Indian Dental Presets</div>
+                <div class="flex gap-1 mb-3" style="flex-wrap:wrap;">
+                    ${RX_PRESETS.map((m, i) => `<button type="button" data-action="add-rx-preset" data-idx="${i}" class="badge badge-teal" style="padding:6px 10px;">+ ${esc(m.name)}</button>`).join('')}
+                </div>
+                <div class="card mb-3" style="background:var(--card-soft);">
+                    <input id="rx-c-name" class="input mb-2" placeholder="Custom medicine name...">
+                    <div class="grid-2 mb-2">
+                        <input id="rx-c-dose" class="input" placeholder="Dose (e.g. BD x 5d)" value="BD x 5d">
+                        <input id="rx-c-note" class="input" placeholder="Timing (e.g. After Meal)" value="After Meal">
+                    </div>
+                    <button type="button" data-action="add-rx-custom" class="btn btn-sm btn-primary w-full">+ Add Custom Medicine</button>
+                </div>
+                <div id="rx-draft-box" class="mb-3"></div>
+                <form data-form="rx" class="flex-col gap-2">
+                    <div><label class="label">Advice</label><textarea name="advice" class="textarea" rows="2" placeholder="Warm saline gargles, avoid hard food..."></textarea></div>
+                    <button type="submit" class="btn btn-primary w-full">Save & Preview Rx</button>
+                </form>`);
+            renderDraftRx();
+        }
+
+        function renderDraftRx() {
+            const box = document.getElementById('rx-draft-box');
+            if (!box) return;
+            box.innerHTML = ui.draftRx.length ? ui.draftRx.map((m, i) => `
+                <div class="flex-between mb-1" style="background:var(--card-soft);padding:8px 10px;border-radius:10px;font-size:12px;">
+                    <div><strong>${esc(m.name)}</strong> <span class="text-xs">(${esc(m.dose)})</span></div>
+                    <button type="button" data-action="rm-rx-draft" data-idx="${i}" style="color:var(--danger);font-weight:700;">✕</button>
+                </div>`).join('') : '<div class="text-xs" style="text-align:center;">No medicines added yet.</div>';
+        }
+
+        function renderProfPayments(p, fin, body) {
+            const pays = db.payments.filter(x => x.patientId === p.id);
+            body.innerHTML = `
+                <div class="card grid-3 mb-3" style="text-align:center;">
+                    <div><div class="text-xs">Total Billed</div><div class="title-sm">${inr(fin.billed)}</div></div>
+                    <div><div class="text-xs">Total Paid</div><div class="title-sm" style="color:var(--success);">${inr(fin.paid)}</div></div>
+                    <div><div class="text-xs">Pending</div><div class="title-sm" style="color:var(--danger);">${inr(fin.pending)}</div></div>
+                </div>
+                <button type="button" data-action="open-payment-modal" data-pt-id="${esc(p.id)}" class="btn btn-success w-full mb-3">+ Add Payment</button>
+                ${pays.length ? pays.map(py => `
+                    <div class="card flex-between mb-2">
+                        <div>
+                            <div class="title-sm">${esc(py.date)} • <span style="color:var(--accent-text);">${esc(py.mode)}</span></div>
+                            <div class="text-xs">${esc(py.note || '')}</div>
+                        </div>
+                        <div class="flex gap-2" style="align-items:center;">
+                            <strong style="color:var(--success);">+${inr(py.amount)}</strong>
+                            <button type="button" data-action="preview-doc" data-type="receipt" data-id="${esc(py.id)}" class="btn btn-sm btn-soft">Receipt</button>
+                        </div>
+                    </div>`).join('') : '<div class="card text-xs" style="text-align:center;padding:20px;">No payments recorded yet.</div>'}`;
+        }
+
+        function renderProfPhotos(p, body) {
+            const photos = [...(p.photos || [])].reverse();
+            body.innerHTML = `
+                <div class="card mb-3">
+                    <div class="title-sm mb-2">Upload Clinical Photo / IOPA X-Ray</div>
+                    <input id="photo-label-input" class="input mb-2" placeholder="Label (e.g. Pre-op IOPA #46, Post-op)">
+                    <label class="btn btn-primary w-full" style="cursor:pointer;">
+                        📷 Choose / Take Photo
+                        <input type="file" accept="image/*" id="photo-file-input" class="hidden">
+                    </label>
+                    <div class="text-xs mt-2">Auto-compressed (max 800px JPEG) for fast offline storage.</div>
+                </div>
+                ${photos.length ? `<div class="photo-grid">${photos.map(ph => `
+                    <div class="photo-card">
+                        <img src="${ph.dataUrl}" data-action="view-photo" data-id="${esc(ph.id)}" style="cursor:pointer;">
+                        <div style="padding:8px;">
+                            <div class="title-sm truncate" style="font-size:12px;">${esc(ph.label || 'Clinical Photo')}</div>
+                            <div class="flex-between mt-1">
+                                <span class="text-xs">${esc(ph.date)}</span>
+                                <button type="button" data-action="del-photo" data-id="${esc(ph.id)}" style="color:var(--danger);font-size:11px;font-weight:700;">Delete</button>
+                            </div>
+                        </div>
+                    </div>`).join('')}</div>` : '<div class="card text-xs" style="text-align:center;padding:20px;">No clinical photos or X-rays yet.</div>'}`;
+        }
+
+        /* ==================== 10. PRINT / PREVIEW MODAL ==================== */
+        function openPreviewDoc(type, refId) {
+            const p = db.patients.find(x => x.id === ui.activePtId);
+            if (!p) return;
+            const fin = ptFin(p);
+            let title = 'Treatment Estimate';
+            let inner = '';
+            let waText = '';
+
+            if (type === 'rx') {
+                title = 'Prescription (Rx)';
+                const rx = (p.prescriptions || []).find(r => r.id === refId) || (p.prescriptions || []).slice(-1)[0];
+                if (!rx) return showToast('No prescription found', true);
+                inner = `<div style="font-size:16px;font-weight:800;color:#0f766e;margin-bottom:8px;">Rx</div>` +
+                    (rx.medicines || []).map((m, i) => `
+                        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #cbd5e1;padding:6px 0;font-size:13px;">
+                            <div><strong>${i + 1}. ${esc(m.name)}</strong><div style="font-size:11px;color:#475569;">${esc(m.note || '')}</div></div>
+                            <div style="text-align:right;font-weight:700;white-space:nowrap;">${esc(m.dose)}</div>
+                        </div>`).join('') +
+                    (rx.advice ? `<div style="margin-top:10px;padding:8px;background:#fef3c7;border-radius:8px;font-size:12px;"><strong>Advice:</strong> ${esc(rx.advice)}</div>` : '');
+                waText = `*${db.settings.clinicName}*\n${db.settings.doctorName} (${db.settings.regNo})\nDate: ${rx.date}\nPatient: ${p.name}\n\n*Rx:*\n` +
+                    (rx.medicines || []).map((m, i) => `${i + 1}. ${m.name} (${m.dose}${m.note ? ', ' + m.note : ''})`).join('\n') +
+                    (rx.advice ? `\n\nAdvice: ${rx.advice}` : '');
+            } else if (type === 'receipt') {
+                title = 'Payment Receipt';
+                const py = db.payments.find(x => x.id === refId);
+                inner = `
+                    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-bottom:10px;">
+                        <thead><tr style="border-bottom:2px solid #cbd5e1;text-align:left;"><th style="padding:6px 0;">Description</th><th style="text-align:right;">Amount</th></tr></thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 0;">Payment Received (${esc(py?.mode || 'Cash')})${py?.note ? ' - ' + esc(py.note) : ''}</td><td style="text-align:right;font-weight:700;">${inr(py?.amount || fin.paid)}</td></tr>
+                        </tbody>
+                    </table>
+                    <div style="background:#f8fafc;padding:10px;border-radius:10px;font-size:13px;border:1px solid #e2e8f0;">
+                        <div style="display:flex;justify-content:space-between;"><span>Total Billed:</span><strong>${inr(fin.billed)}</strong></div>
+                        <div style="display:flex;justify-content:space-between;color:#059669;"><span>Total Paid:</span><strong>${inr(fin.paid)}</strong></div>
+                        <div style="display:flex;justify-content:space-between;color:#e11d48;margin-top:4px;padding-top:4px;border-top:1px solid #e2e8f0;"><span>Pending Balance:</span><strong>${inr(fin.pending)}</strong></div>
+                    </div>`;
+                waText = `*${db.settings.clinicName}* - Payment Receipt\nPatient: ${p.name} (${p.caseId || 'SJ'})\nReceived: ${inr(py?.amount || fin.paid)} (${py?.mode || 'Cash'})\nTotal Billed: ${inr(fin.billed)}\nPending Balance: ${inr(fin.pending)}\n${db.settings.doctorName}`;
+            } else {
+                const rows = (p.treatments || []).map(tr => `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 0;">${esc(tr.procedure)}${tr.tooth ? ' (#' + esc(tr.tooth) + ')' : ''}</td><td style="text-align:right;font-weight:700;">${inr(tr.fee)}</td></tr>`).join('');
+                inner = `
+                    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-bottom:10px;">
+                        <thead><tr style="border-bottom:2px solid #cbd5e1;text-align:left;"><th style="padding:6px 0;">Procedure</th><th style="text-align:right;">Amount</th></tr></thead>
+                        <tbody>${rows || `<tr><td style="padding:6px 0;">Dental Consultation</td><td style="text-align:right;">${inr(fin.billed)}</td></tr>`}</tbody>
+                    </table>
+                    <div style="background:#f8fafc;padding:10px;border-radius:10px;font-size:13px;border:1px solid #e2e8f0;">
+                        <div style="display:flex;justify-content:space-between;"><span>Total Estimate:</span><strong>${inr(fin.billed)}</strong></div>
+                    </div>`;
+                waText = `*${db.settings.clinicName}* - Treatment Estimate\nPatient: ${p.name} (${p.caseId || 'SJ'})\n` +
+                    (p.treatments || []).map(tr => `- ${tr.procedure}${tr.tooth ? ' (#' + tr.tooth + ')' : ''}: ${inr(tr.fee)}`).join('\n') +
+                    `\n*Total: ${inr(fin.billed)}*\n${db.settings.doctorName}`;
+            }
+
+            const letterhead = `
+                <div style="border:2px solid #0f766e;border-radius:14px;padding:16px;background:#fff;color:#0f172a;">
+                    <div style="border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                        <div>
+                            <div style="font-size:18px;font-weight:800;color:#0f766e;">${esc(db.settings.clinicName)}</div>
+                            <div style="font-size:13px;font-weight:700;">${esc(db.settings.doctorName)}${db.settings.regNo ? ' (' + esc(db.settings.regNo) + ')' : ''}</div>
+                            <div style="font-size:11px;color:#475569;margin-top:2px;">${esc(db.settings.address)}</div>
+                            ${db.settings.phone ? `<div style="font-size:11px;font-weight:600;">Ph: ${esc(db.settings.phone)}</div>` : ''}
+                        </div>
+                        <span style="background:#ccfbf1;color:#0f766e;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;white-space:nowrap;">${esc(title)}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:12px;background:#f8fafc;padding:8px 10px;border-radius:8px;margin-bottom:12px;border:1px solid #e2e8f0;">
+                        <div style="min-width:0;"><strong>Patient:</strong> ${esc(p.name)} (${esc(p.age || '-')}y/${esc(p.gender || '-')})<br><strong>Case ID:</strong> ${esc(p.caseId || '-')} • ${esc(p.phone)}</div>
+                        <div style="text-align:right;white-space:nowrap;flex-shrink:0;"><strong>Date:</strong> ${todayStr()}</div>
+                    </div>
+                    ${inner}
+                    <div style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;text-align:right;">
+                        <div style="font-size:12px;font-weight:800;">${esc(db.settings.doctorName)}</div>
+                        <div style="font-size:10px;color:#64748b;">Signature & Stamp</div>
+                    </div>
+                </div>`;
+
+            document.getElementById('print-area').innerHTML = letterhead;
+            ui.lastPreviewText = waText;
+            const shareHref = waUrl(p.phone, waText);
+
+            openModal(title + ' Preview', `
+                <div class="mb-3">${letterhead}</div>
+                <div class="grid-2 mb-2">
+                    <a href="${shareHref}" target="_blank" rel="noopener noreferrer" data-action="wa-link" data-wa-text="${esc(waText)}" class="btn btn-success">Share WhatsApp</a>
+                    <button type="button" data-action="print-doc" class="btn btn-primary">Print / Save PDF</button>
+                </div>
+                <button type="button" data-action="copy-preview-text" class="btn btn-soft w-full">Copy Text</button>`);
+        }
+
+        /* ==================== 11. APPOINTMENTS ==================== */
+        function apptBadge(st) {
+            return st === 'Completed' ? 'badge-success' : st === 'Cancelled' ? 'badge-danger' : 'badge-warn';
+        }
+
+        function renderAppointments() {
+            const t = todayStr();
+            const dp = document.getElementById('appt-date-filter').value;
+            document.getElementById('appt-date-clear').classList.toggle('hidden', !dp);
+
+            document.querySelectorAll('#appt-segs .seg-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.val === ui.apptFilter);
+            });
+
+            let list = [...db.appointments].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+            if (dp) list = list.filter(a => a.date === dp);
+            else if (ui.apptFilter === 'today') list = list.filter(a => a.date === t);
+            else if (ui.apptFilter === 'upcoming') list = list.filter(a => a.date >= t && a.status !== 'Completed');
+            else if (ui.apptFilter === 'completed') list = list.filter(a => a.status === 'Completed');
+
+            const el = document.getElementById('appointments-list');
+            if (!list.length) {
+                el.innerHTML = '<div class="card text-xs" style="text-align:center;padding:28px;">No appointments found.</div>';
+                return;
+            }
+            el.innerHTML = list.map(a => {
+                const msg = `Hello ${a.patientName}, reminder for your dental appointment at *${db.settings.clinicName}* (${db.settings.doctorName}) on *${a.date}* at *${a.time}*.`;
+                return `
+                    <div class="card">
+                        <div class="flex-between">
+                            <div class="min-w-0">
+                                <div class="title-sm truncate">${esc(a.patientName)}</div>
+                                <div class="text-xs mt-1" style="color:var(--accent-text);font-weight:700;">${esc(a.date)} • ${esc(a.time)}</div>
+                                <div class="text-xs mt-1">${esc(a.note || 'Consultation')}</div>
+                            </div>
+                            <button type="button" data-action="del-appt" data-id="${esc(a.id)}" style="color:var(--muted);font-size:13px;">✕</button>
+                        </div>
+                        <div class="flex-between mt-3" style="padding-top:10px;border-top:1px solid var(--border);">
+                            <div class="flex gap-1">
+                                ${a.phone ? `<a href="tel:${esc(a.phone)}" class="btn btn-sm" style="background:var(--sky-soft);color:var(--sky);">Call</a>` : ''}
+                                <a href="${waUrl(a.phone, msg)}" target="_blank" rel="noopener noreferrer" data-action="wa-link" data-wa-text="${esc(msg)}" class="btn btn-sm" style="background:var(--success-soft);color:var(--success);">WA Remind</a>
+                            </div>
+                            <button type="button" data-action="cycle-appt" data-id="${esc(a.id)}" class="badge ${apptBadge(a.status)}" style="padding:6px 10px;">${esc(a.status)} ↻</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function openApptModal() {
+            openModal('New Appointment', `
+                <form data-form="appt" class="flex-col gap-2">
+                    <div>
+                        <label class="label">Select Existing Patient</label>
+                        <select name="patientId" id="appt-pt-sel" class="select">
+                            <option value="">-- Walk-in / New --</option>
+                            ${db.patients.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.phone)})</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="grid-2">
+                        <div><label class="label">Patient Name *</label><input name="patientName" id="appt-name-in" class="input" required></div>
+                        <div><label class="label">Phone</label><input name="phone" id="appt-phone-in" class="input" type="tel"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div><label class="label">Date *</label><input name="date" class="input" type="date" value="${todayStr()}" required></div>
+                        <div><label class="label">Time *</label><input name="time" class="input" type="time" value="10:30" required></div>
+                    </div>
+                    <div><label class="label">Procedure / Note</label><input name="note" class="input" placeholder="e.g. RCT Sitting 2"></div>
+                    <button type="submit" class="btn btn-primary w-full mt-2">Book Appointment</button>
+                </form>`);
+        }
+
+        /* ==================== 12. ACCOUNTS ==================== */
+        function renderAccounts() {
+            document.querySelectorAll('#acc-period-segs .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === ui.accPeriod));
+            document.querySelectorAll('#acc-sub-segs .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === ui.accSub));
+
+            const pays = db.payments.filter(p => inPeriod(p.date, ui.accPeriod));
+            const exps = db.expenses.filter(e => inPeriod(e.date, ui.accPeriod));
+            const inc = pays.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+            const exp = exps.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+            document.getElementById('acc-summary').innerHTML = `
+                <div class="grid-3" style="text-align:center;">
+                    <div><div class="text-xs">Collection</div><div class="title-sm" style="color:var(--success);">${inr(inc)}</div></div>
+                    <div><div class="text-xs">Expenses</div><div class="title-sm" style="color:var(--danger);">${inr(exp)}</div></div>
+                    <div><div class="text-xs">Net Profit</div><div class="title-sm" style="color:${inc - exp >= 0 ? 'var(--accent-text)' : 'var(--danger)'};">${inr(inc - exp)}</div></div>
+                </div>`;
+
+            const brk = document.getElementById('acc-breakdown');
+            const listEl = document.getElementById('acc-list');
+
+            if (ui.accSub === 'income') {
+                const modes = ['UPI', 'Cash', 'Card'].map(m => ({ m, amt: pays.filter(p => p.mode === m).reduce((s, p) => s + (Number(p.amount) || 0), 0) }));
+                brk.innerHTML = '<div class="section-label">Payment Mode Breakdown</div>' + modes.map(x => {
+                    const pct = inc ? Math.round((x.amt / inc) * 100) : 0;
+                    return `<div class="mb-2"><div class="flex-between" style="font-size:12px;"><span>${x.m}</span><strong>${inr(x.amt)} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--success);"></div></div></div>`;
+                }).join('');
+
+                listEl.innerHTML = pays.length ? pays.map(p => `
+                    <div class="card flex-between">
+                        <div class="min-w-0">
+                            <div class="title-sm truncate">${esc(p.patientName)}</div>
+                            <div class="text-xs">${esc(p.date)} • ${esc(p.mode)}${p.note ? ' • ' + esc(p.note) : ''}</div>
+                        </div>
+                        <div class="flex gap-2" style="align-items:center;">
+                            <strong style="color:var(--success);">+${inr(p.amount)}</strong>
+                            <button type="button" data-action="del-payment" data-id="${esc(p.id)}" style="color:var(--muted);">✕</button>
+                        </div>
+                    </div>`).join('') : '<div class="card text-xs" style="text-align:center;padding:24px;">No payments in this period.</div>';
+            } else {
+                const byCat = {};
+                EXPENSE_CATS.forEach(c => { byCat[c] = 0; });
+                exps.forEach(e => { byCat[e.category] = (byCat[e.category] || 0) + (Number(e.amount) || 0); });
+                const entries = Object.entries(byCat).filter(([_, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+
+                brk.innerHTML = '<div class="section-label">Expense Category Breakdown</div>' + (entries.length ? entries.map(([cat, amt]) => {
+                    const pct = exp ? Math.round((amt / exp) * 100) : 0;
+                    return `<div class="mb-2"><div class="flex-between" style="font-size:12px;"><span>${esc(cat)}</span><strong>${inr(amt)} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--danger);"></div></div></div>`;
+                }).join('') : '<div class="text-xs">No expenses recorded in this period.</div>');
+
+                listEl.innerHTML = exps.length ? exps.map(e => `
+                    <div class="card flex-between">
+                        <div class="min-w-0">
+                            <div class="title-sm truncate">${esc(e.title)}</div>
+                            <div class="text-xs">${esc(e.category)} • ${esc(e.date)}</div>
+                        </div>
+                        <div class="flex gap-2" style="align-items:center;">
+                            <strong style="color:var(--danger);">-${inr(e.amount)}</strong>
+                            <button type="button" data-action="del-expense" data-id="${esc(e.id)}" style="color:var(--muted);">✕</button>
+                        </div>
+                    </div>`).join('') : '<div class="card text-xs" style="text-align:center;padding:24px;">No expenses in this period.</div>';
+            }
+        }
+
+        function openPaymentModal(prePtId) {
+            const pre = prePtId ? db.patients.find(x => x.id === prePtId) : null;
+            openModal('Add Payment', `
+                <form data-form="payment" class="flex-col gap-2">
+                    <div>
+                        <label class="label">Select Patient</label>
+                        <select name="patientId" id="pay-pt-sel" class="select">
+                            <option value="">-- Walk-in / Other --</option>
+                            ${db.patients.map(p => `<option value="${esc(p.id)}" ${p.id === prePtId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div><label class="label">Patient Name *</label><input name="patientName" id="pay-name-in" class="input" required value="${esc(pre?.name || '')}"></div>
+                    <div class="grid-2">
+                        <div><label class="label">Amount (₹) *</label><input name="amount" class="input" type="number" min="1" required></div>
+                        <div><label class="label">Mode</label><select name="mode" class="select"><option>UPI</option><option>Cash</option><option>Card</option></select></div>
+                    </div>
+                    <div class="grid-2">
+                        <div><label class="label">Date</label><input name="date" class="input" type="date" value="${todayStr()}" required></div>
+                        <div><label class="label">Note</label><input name="note" class="input" placeholder="e.g. Advance / Final"></div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-full mt-2">Save Payment</button>
+                </form>`);
+        }
+
+        function openExpenseModal() {
+            openModal('Add Expense', `
+                <form data-form="expense" class="flex-col gap-2">
+                    <div><label class="label">Title / Vendor *</label><input name="title" class="input" required placeholder="e.g. Dental Lab / Supplies"></div>
+                    <div class="grid-2">
+                        <div><label class="label">Category</label><select name="category" class="select">${EXPENSE_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+                        <div><label class="label">Amount (₹) *</label><input name="amount" class="input" type="number" min="1" required></div>
+                    </div>
+                    <div class="grid-2">
+                        <div><label class="label">Date</label><input name="date" class="input" type="date" value="${todayStr()}" required></div>
+                        <div><label class="label">Note</label><input name="note" class="input"></div>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-full mt-2">Save Expense</button>
+                </form>`);
+        }
+
+        /* ==================== 13. MORE: LAB & SETTINGS ==================== */
+        function renderMore() {
+            document.querySelectorAll('#more-segs .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === ui.moreSub));
+            document.getElementById('more-lab-view').classList.toggle('hidden', ui.moreSub !== 'lab');
+            document.getElementById('more-settings-view').classList.toggle('hidden', ui.moreSub !== 'settings');
+
+            if (ui.moreSub === 'lab') {
+                const el = document.getElementById('more-lab-view');
+                if (!db.labCases.length) {
+                    el.innerHTML = '<div class="card text-xs" style="text-align:center;padding:28px;">No lab cases tracked yet.</div>';
+                    return;
+                }
+                el.innerHTML = db.labCases.map(l => `
+                    <div class="card">
+                        <div class="flex-between">
+                            <div>
+                                <div class="title-sm">${esc(l.patientName)} — <span style="color:var(--accent-text);">${esc(l.workType)}</span></div>
+                                <div class="text-xs mt-1">${esc(l.labName)} • Tooth #${esc(l.tooth || '-')} • Shade <strong>${esc(l.shade)}</strong></div>
+                                <div class="text-xs mt-1">Expected: <strong>${esc(l.expectedDate)}</strong> • Cost: <strong>${inr(l.cost)}</strong></div>
+                            </div>
+                            <button type="button" data-action="del-lab" data-id="${esc(l.id)}" style="color:var(--muted);">✕</button>
+                        </div>
+                        <div class="flex-between mt-3" style="padding-top:10px;border-top:1px solid var(--border);">
+                            ${!l.loggedToExpense && l.cost > 0 ? `<button type="button" data-action="log-lab-exp" data-id="${esc(l.id)}" class="btn btn-sm" style="background:var(--danger-soft);color:var(--danger);">+ Log to Expenses</button>` : `<span class="text-xs">${l.loggedToExpense ? 'Logged in Expenses ✓' : ''}</span>`}
+                            <button type="button" data-action="cycle-lab" data-id="${esc(l.id)}" class="badge ${l.status === 'Delivered' ? 'badge-success' : l.status === 'Received' ? 'badge-sky' : 'badge-warn'}" style="padding:6px 10px;">${esc(l.status)} ↻</button>
+                        </div>
+                    </div>`).join('');
+            } else {
+                const s = db.settings;
+                document.getElementById('more-settings-view').innerHTML = `
+                    <div class="card">
+                        <div class="title-sm mb-3">Clinic Letterhead Settings</div>
+                        <form data-form="settings" class="flex-col gap-2">
+                            <div><label class="label">Clinic Name</label><input name="clinicName" class="input" value="${esc(s.clinicName)}" required></div>
+                            <div class="grid-2">
+                                <div><label class="label">Doctor Name</label><input name="doctorName" class="input" value="${esc(s.doctorName)}" required></div>
+                                <div><label class="label">Reg No.</label><input name="regNo" class="input" value="${esc(s.regNo || '')}"></div>
+                            </div>
+                            <div><label class="label">Phone</label><input name="phone" class="input" value="${esc(s.phone || '')}"></div>
+                            <div><label class="label">Address</label><textarea name="address" class="textarea" rows="2">${esc(s.address || '')}</textarea></div>
+                            <button type="submit" class="btn btn-primary w-full mt-1">Save Clinic Info</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="flex-between mb-2"><span class="title-sm">4-Digit PIN Lock</span><span class="badge ${s.pin ? 'badge-success' : 'badge-muted'}">${s.pin ? 'ENABLED' : 'OFF'}</span></div>
+                        <div class="flex gap-2">
+                            <input id="pin-set-input" class="input" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" style="text-align:center;letter-spacing:4px;">
+                            <button type="button" data-action="set-pin" class="btn btn-sm btn-primary">Set</button>
+                            <button type="button" data-action="clear-pin" class="btn btn-sm btn-soft">Remove</button>
+                        </div>
+                    </div>
+                    <div class="card flex-col gap-2">
+                        <div class="title-sm">Backup & Export</div>
+                        <div class="grid-2">
+                            <button type="button" data-action="export-json" class="btn btn-sm btn-soft">Export JSON</button>
+                            <label class="btn btn-sm btn-soft" style="cursor:pointer;">Restore JSON<input type="file" accept=".json" id="import-json-input" class="hidden"></label>
+                        </div>
+                        <div class="grid-2">
+                            <button type="button" data-action="export-pt-csv" class="btn btn-sm btn-soft">Patients CSV</button>
+                            <button type="button" data-action="export-acc-csv" class="btn btn-sm btn-soft">Accounts CSV</button>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        function openLabModal() {
+            openModal('New Dental Lab Job', `
+                <form data-form="lab" class="flex-col gap-2">
+                    <div><label class="label">Patient Name *</label><input name="patientName" class="input" required></div>
+                    <div class="grid-2">
+                        <div><label class="label">Lab Name *</label><input name="labName" class="input" required placeholder="Rohini Dental Lab"></div>
+                        <div><label class="label">Work Type</label><select name="workType" class="select"><option>Zirconia Crown</option><option>PFM Crown</option><option>RPD</option><option>Bridge</option><option>Complete Denture</option></select></div>
+                    </div>
+                    <div class="grid-3">
+                        <div><label class="label">Tooth #</label><input name="tooth" class="input" placeholder="46"></div>
+                        <div><label class="label">Shade</label><select name="shade" class="select"><option>A1</option><option selected>A2</option><option>A3</option><option>B1</option><option>B2</option></select></div>
+                        <div><label class="label">Cost (₹)</label><input name="cost" class="input" type="number" min="0" value="0"></div>
+                    </div>
+                    <div><label class="label">Expected Date</label><input name="expectedDate" class="input" type="date" value="${addDays(4)}"></div>
+                    <button type="submit" class="btn btn-primary w-full mt-2">Save Lab Job</button>
+                </form>`);
+        }
+
+        /* ==================== 14. BACKUP & CSV EXPORTS ==================== */
+        function downloadFile(name, content, mime) {
+            try {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } catch (e) {
+                showToast('Download blocked in preview', true);
+            }
+        }
+
+        /* ==================== 15. GLOBAL EVENT DELEGATION ==================== */
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('[data-stop="1"]')) return;
+            if (e.target.id === 'modal-root') { closeModal(); return; }
+
+            const el = e.target.closest('[data-action]');
+            if (!el) return;
+            const act = el.dataset.action;
+
+            if (act === 'switch-tab') { switchTab(el.dataset.tab); }
+            else if (act === 'toggle-theme') { db.settings.darkMode = !db.settings.darkMode; saveDB(); applyTheme(); }
+            else if (act === 'lock-app') { if (db.settings.pin) { ui.pinUnlocked = false; showPinScreen(); } }
+            else if (act === 'jump-lab') { ui.moreSub = 'lab'; switchTab('more'); }
+            else if (act === 'close-modal') { closeModal(); }
+            else if (act === 'open-patient-modal') { openPatientModal(); }
+            else if (act === 'open-appt-modal') { openApptModal(); }
+            else if (act === 'open-payment-modal') { openPaymentModal(el.dataset.ptId || ''); }
+            else if (act === 'open-expense-modal') { openExpenseModal(); }
+            else if (act === 'open-lab-modal') { openLabModal(); }
+            else if (act === 'set-pt-filter') { ui.ptFilter = el.dataset.val; renderPatients(); }
+            else if (act === 'set-appt-filter') { ui.apptFilter = el.dataset.val; renderAppointments(); }
+            else if (act === 'clear-appt-date') { document.getElementById('appt-date-filter').value = ''; renderAppointments(); }
+            else if (act === 'set-acc-period') { ui.accPeriod = el.dataset.val; renderAccounts(); }
+            else if (act === 'set-acc-sub') { ui.accSub = el.dataset.val; renderAccounts(); }
+            else if (act === 'set-more-sub') { ui.moreSub = el.dataset.val; renderMore(); }
+            else if (act === 'open-profile') { ui.activePtId = el.dataset.id; ui.profTab = 'chart'; document.getElementById('profile-sheet').classList.remove('hidden'); renderProfile(); }
+            else if (act === 'close-profile') { ui.activePtId = null; document.getElementById('profile-sheet').classList.add('hidden'); }
+            else if (act === 'edit-active-patient') { if (ui.activePtId) openPatientModal(ui.activePtId); }
+            else if (act === 'delete-active-patient') {
+                const pt = db.patients.find(x => x.id === ui.activePtId);
+                if (!pt) return;
+                openModal('Delete Patient?', `<p class="text-sm mb-3">Delete <strong>${esc(pt.name)}</strong> permanently?</p><div class="grid-2"><button type="button" data-action="close-modal" class="btn btn-soft">Cancel</button><button type="button" data-action="confirm-del-pt" data-id="${esc(pt.id)}" class="btn btn-danger">Delete</button></div>`);
+            }
+            else if (act === 'confirm-del-pt') {
+                db.patients = db.patients.filter(x => x.id !== el.dataset.id);
+                saveDB(); closeModal(); ui.activePtId = null; document.getElementById('profile-sheet').classList.add('hidden'); renderAll(); showToast('Patient deleted');
+            }
+            else if (act === 'set-prof-tab') { ui.profTab = el.dataset.val; renderProfile(); }
+            else if (act === 'set-chart-type') { ui.chartType = el.dataset.val; renderProfile(); }
+            else if (act === 'open-tooth-modal') { openToothModal(el.dataset.tooth); }
+            else if (act === 'pick-tooth-status') {
+                ui.pickedToothStatus = el.dataset.val;
+                document.querySelectorAll('#tooth-opt-grid button').forEach(b => {
+                    b.style.outline = b.dataset.val === ui.pickedToothStatus ? '2px solid var(--accent)' : 'none';
+                });
+            }
+            else if (act === 'open-treatment-modal') { openTreatmentModal(); }
+            else if (act === 'cycle-treatment') {
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                const tr = (p?.treatments || []).find(x => x.id === el.dataset.id);
+                if (tr) {
+                    const ord = ['Planned', 'In Progress', 'Done'];
+                    tr.status = ord[(ord.indexOf(tr.status) + 1) % ord.length];
+                    saveDB(); renderProfile();
+                }
+            }
+            else if (act === 'open-rx-modal') { openRxModal(); }
+            else if (act === 'add-rx-preset') { ui.draftRx.push({ ...RX_PRESETS[Number(el.dataset.idx)] }); renderDraftRx(); }
+            else if (act === 'add-rx-custom') {
+                const n = document.getElementById('rx-c-name').value.trim();
+                if (!n) return showToast('Enter medicine name', true);
+                ui.draftRx.push({ name: n, dose: document.getElementById('rx-c-dose').value.trim() || 'BD', note: document.getElementById('rx-c-note').value.trim() });
+                document.getElementById('rx-c-name').value = '';
+                renderDraftRx();
+            }
+            else if (act === 'rm-rx-draft') { ui.draftRx.splice(Number(el.dataset.idx), 1); renderDraftRx(); }
+            else if (act === 'preview-doc') { openPreviewDoc(el.dataset.type, el.dataset.id || ''); }
+            else if (act === 'print-doc') { window.print(); }
+            else if (act === 'copy-preview-text') { copyText(ui.lastPreviewText, 'Copied! Paste anywhere in WhatsApp'); }
+            else if (act === 'wa-link') {
+                if (el.dataset.waText) copyText(el.dataset.waText);
+                showToast('Opening WhatsApp... (Text also copied)');
+            }
+            else if (act === 'view-photo') {
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                const ph = (p?.photos || []).find(x => x.id === el.dataset.id);
+                if (ph) openModal(ph.label || 'Photo', `<img src="${ph.dataUrl}" style="width:100%;border-radius:14px;"><div class="text-xs mt-2">${esc(ph.date)}</div>`);
+            }
+            else if (act === 'del-photo') {
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                if (p) { p.photos = (p.photos || []).filter(x => x.id !== el.dataset.id); saveDB(); renderProfile(); showToast('Photo deleted'); }
+            }
+            else if (act === 'cycle-appt') {
+                const a = db.appointments.find(x => x.id === el.dataset.id);
+                if (a) {
+                    const ord = ['Scheduled', 'Completed', 'Cancelled'];
+                    a.status = ord[(ord.indexOf(a.status) + 1) % ord.length];
+                    saveDB(); renderAll();
+                }
+            }
+            else if (act === 'del-appt') { db.appointments = db.appointments.filter(x => x.id !== el.dataset.id); saveDB(); renderAll(); showToast('Appointment removed'); }
+            else if (act === 'del-payment') { db.payments = db.payments.filter(x => x.id !== el.dataset.id); saveDB(); renderAll(); showToast('Payment removed'); }
+            else if (act === 'del-expense') { db.expenses = db.expenses.filter(x => x.id !== el.dataset.id); saveDB(); renderAll(); showToast('Expense removed'); }
+            else if (act === 'cycle-lab') {
+                const l = db.labCases.find(x => x.id === el.dataset.id);
+                if (l) {
+                    const ord = ['Sent', 'Trial', 'Received', 'Delivered'];
+                    l.status = ord[(ord.indexOf(l.status) + 1) % ord.length];
+                    saveDB(); renderAll();
+                }
+            }
+            else if (act === 'log-lab-exp') {
+                const l = db.labCases.find(x => x.id === el.dataset.id);
+                if (l && !l.loggedToExpense) {
+                    db.expenses.unshift({ id: uid('ex'), title: `${l.labName} (${l.patientName})`, category: 'Lab Charges', amount: l.cost, date: todayStr(), note: `${l.workType} #${l.tooth}` });
+                    l.loggedToExpense = true;
+                    saveDB(); renderAll(); showToast('Logged to Clinic Expenses');
+                }
+            }
+            else if (act === 'del-lab') { db.labCases = db.labCases.filter(x => x.id !== el.dataset.id); saveDB(); renderAll(); showToast('Lab job removed'); }
+            else if (act === 'set-pin') {
+                const val = (document.getElementById('pin-set-input')?.value || '').trim();
+                if (!/^\d{4}$/.test(val)) return showToast('Enter a valid 4-digit PIN', true);
+                db.settings.pin = val; ui.pinUnlocked = true; saveDB(); renderAll(); showToast('PIN Lock enabled');
+            }
+            else if (act === 'clear-pin') { db.settings.pin = ''; saveDB(); renderAll(); showToast('PIN Lock removed'); }
+            else if (act === 'pin-key') {
+                if (ui.pinBuffer.length >= 4) return;
+                ui.pinBuffer += el.dataset.val;
+                updatePinDots();
+                if (ui.pinBuffer.length === 4) {
+                    if (ui.pinBuffer === db.settings.pin) {
+                        ui.pinUnlocked = true;
+                        document.getElementById('pin-screen').classList.add('hidden');
+                    } else {
+                        document.getElementById('pin-err').textContent = 'Incorrect PIN';
+                        setTimeout(() => { ui.pinBuffer = ''; updatePinDots(); }, 300);
+                    }
+                }
+            }
+            else if (act === 'pin-back') { ui.pinBuffer = ui.pinBuffer.slice(0, -1); updatePinDots(); }
+            else if (act === 'export-json') {
+                db.settings.lastBackupAt = new Date().toISOString();
+                saveDB();
+                downloadFile(`SHRI_ji_Dental_Backup_${todayStr()}.json`, JSON.stringify(db, null, 2), 'application/json');
+                renderHome(); showToast('JSON Backup downloaded');
+            }
+            else if (act === 'export-pt-csv') {
+                const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+                const rows = [['Case ID', 'Name', 'Phone', 'Billed', 'Paid', 'Pending']];
+                db.patients.forEach(p => { const f = ptFin(p); rows.push([p.caseId, p.name, p.phone, f.billed, f.paid, f.pending]); });
+                downloadFile(`SHRI_ji_Patients_${todayStr()}.csv`, rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv');
+                showToast('Patients CSV exported');
+            }
+            else if (act === 'export-acc-csv') {
+                const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+                const rows = [['Type', 'Date', 'Name/Title', 'Mode/Category', 'Amount', 'Note']];
+                db.payments.forEach(p => rows.push(['Income', p.date, p.patientName, p.mode, p.amount, p.note]));
+                db.expenses.forEach(x => rows.push(['Expense', x.date, x.title, x.category, x.amount, x.note]));
+                downloadFile(`SHRI_ji_Accounts_${todayStr()}.csv`, rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv');
+                showToast('Accounts CSV exported');
+            }
+        });
+
+        /* ==================== 16. FORM SUBMISSIONS & INPUTS ==================== */
+        document.addEventListener('submit', function(e) {
+            const form = e.target.closest('[data-form]');
+            if (!form) return;
+            e.preventDefault();
+            const type = form.dataset.form;
+            const fd = new FormData(form);
+
+            if (type === 'patient') {
+                const editId = form.dataset.editId;
+                const med = fd.getAll('med');
+                const data = {
+                    name: String(fd.get('name') || '').trim(),
+                    caseId: String(fd.get('caseId') || '').trim(),
+                    phone: String(fd.get('phone') || '').trim(),
+                    age: String(fd.get('age') || '').trim(),
+                    gender: String(fd.get('gender') || 'Male'),
+                    medicalHistory: med,
+                    notes: String(fd.get('notes') || '').trim()
+                };
+                if (editId) {
+                    const idx = db.patients.findIndex(x => x.id === editId);
+                    if (idx !== -1) db.patients[idx] = { ...db.patients[idx], ...data };
+                    showToast('Patient updated');
+                } else {
+                    db.patients.unshift({ id: uid('pt'), ...data, toothChart: {}, treatments: [], prescriptions: [], photos: [] });
+                    showToast('Patient added');
+                }
+                saveDB(); closeModal(); renderAll();
+            }
+            else if (type === 'tooth') {
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                if (p) {
+                    p.toothChart = p.toothChart || {};
+                    p.toothChart[form.dataset.tooth] = { status: ui.pickedToothStatus, note: String(fd.get('note') || '').trim() };
+                    saveDB(); closeModal(); renderProfile(); showToast('Tooth #' + form.dataset.tooth + ' updated');
+                }
+            }
+            else if (type === 'treatment') {
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                if (p) {
+                    p.treatments = p.treatments || [];
+                    p.treatments.push({
+                        id: uid('tr'),
+                        procedure: String(fd.get('procedure') || '').trim(),
+                        tooth: String(fd.get('tooth') || '').trim(),
+                        date: String(fd.get('date') || todayStr()),
+                        fee: Number(fd.get('fee')) || 0,
+                        status: String(fd.get('status') || 'Done')
+                    });
+                    saveDB(); closeModal(); renderAll(); showToast('Procedure added');
+                }
+            }
+            else if (type === 'rx') {
+                if (!ui.draftRx.length) return showToast('Add at least one medicine', true);
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                if (p) {
+                    const rx = { id: uid('rx'), date: todayStr(), medicines: [...ui.draftRx], advice: String(fd.get('advice') || '').trim() };
+                    p.prescriptions = p.prescriptions || [];
+                    p.prescriptions.push(rx);
+                    saveDB(); closeModal(); renderProfile(); openPreviewDoc('rx', rx.id);
+                }
+            }
+            else if (type === 'appt') {
+                db.appointments.push({
+                    id: uid('ap'),
+                    patientId: String(fd.get('patientId') || ''),
+                    patientName: String(fd.get('patientName') || '').trim(),
+                    phone: String(fd.get('phone') || '').trim(),
+                    date: String(fd.get('date') || todayStr()),
+                    time: String(fd.get('time') || '10:30'),
+                    note: String(fd.get('note') || '').trim(),
+                    status: 'Scheduled'
+                });
+                saveDB(); closeModal(); renderAll(); showToast('Appointment booked');
+            }
+            else if (type === 'payment') {
+                db.payments.unshift({
+                    id: uid('py'),
+                    patientId: String(fd.get('patientId') || ''),
+                    patientName: String(fd.get('patientName') || '').trim(),
+                    amount: Number(fd.get('amount')) || 0,
+                    mode: String(fd.get('mode') || 'UPI'),
+                    date: String(fd.get('date') || todayStr()),
+                    note: String(fd.get('note') || '').trim()
+                });
+                saveDB(); closeModal(); renderAll(); showToast('Payment recorded');
+            }
+            else if (type === 'expense') {
+                db.expenses.unshift({
+                    id: uid('ex'),
+                    title: String(fd.get('title') || '').trim(),
+                    category: String(fd.get('category') || 'Misc'),
+                    amount: Number(fd.get('amount')) || 0,
+                    date: String(fd.get('date') || todayStr()),
+                    note: String(fd.get('note') || '').trim()
+                });
+                saveDB(); closeModal(); renderAll(); showToast('Expense saved');
+            }
+            else if (type === 'lab') {
+                db.labCases.unshift({
+                    id: uid('lb'),
+                    patientName: String(fd.get('patientName') || '').trim(),
+                    labName: String(fd.get('labName') || '').trim(),
+                    workType: String(fd.get('workType') || 'Zirconia Crown'),
+                    tooth: String(fd.get('tooth') || '').trim(),
+                    shade: String(fd.get('shade') || 'A2'),
+                    cost: Number(fd.get('cost')) || 0,
+                    expectedDate: String(fd.get('expectedDate') || addDays(4)),
+                    status: 'Sent',
+                    loggedToExpense: false
+                });
+                saveDB(); closeModal(); renderAll(); showToast('Lab job added');
+            }
+            else if (type === 'settings') {
+                db.settings.clinicName = String(fd.get('clinicName') || '').trim();
+                db.settings.doctorName = String(fd.get('doctorName') || '').trim();
+                db.settings.regNo = String(fd.get('regNo') || '').trim();
+                db.settings.phone = String(fd.get('phone') || '').trim();
+                db.settings.address = String(fd.get('address') || '').trim();
+                saveDB(); renderAll(); showToast('Clinic settings saved');
+            }
+        });
+
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'pt-search') renderPatients();
+        });
+
+        document.addEventListener('change', function(e) {
+            if (e.target.id === 'appt-date-filter') { renderAppointments(); }
+            else if (e.target.id === 'appt-pt-sel') {
+                const p = db.patients.find(x => x.id === e.target.value);
+                if (p) {
+                    document.getElementById('appt-name-in').value = p.name;
+                    document.getElementById('appt-phone-in').value = p.phone || '';
+                }
+            }
+            else if (e.target.id === 'pay-pt-sel') {
+                const p = db.patients.find(x => x.id === e.target.value);
+                if (p) document.getElementById('pay-name-in').value = p.name;
+            }
+            else if (e.target.id === 'photo-file-input') {
+                const file = e.target.files[0];
+                if (!file) return;
+                const label = (document.getElementById('photo-label-input')?.value || '').trim() || 'Clinical Photo';
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxW = 800;
+                        const scale = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * scale);
+                        c.height = Math.round(img.height * scale);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        const dataUrl = c.toDataURL('image/jpeg', 0.7);
+                        const p = db.patients.find(x => x.id === ui.activePtId);
+                        if (p) {
+                            p.photos = p.photos || [];
+                            p.photos.push({ id: uid('ph'), date: todayStr(), label, dataUrl });
+                            saveDB(); renderProfile(); showToast('Photo saved');
+                        }
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+            else if (e.target.id === 'import-json-input') {
+                const f = e.target.files[0];
+                if (!f) return;
+                const r = new FileReader();
+                r.onload = ev => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        if (!parsed || !parsed.settings || !Array.isArray(parsed.patients)) throw new Error();
+                        db = parsed; saveDB(); applyTheme(); renderAll(); showToast('Backup restored!');
+                    } catch (err) { showToast('Invalid JSON backup file', true); }
+                };
+                r.readAsText(f);
+                e.target.value = '';
+            }
+        });
+
+        /* ==================== 17. MASTER RENDER & BOOT ==================== */
+        function renderAll() {
+            renderHome();
+            renderPatients();
+            renderAppointments();
+            renderAccounts();
+            renderMore();
+            if (ui.activePtId) renderProfile();
+        }
+
+        applyTheme();
+        renderNav();
+        renderAll();
+        if (db.settings.pin && !ui.pinUnlocked) showPinScreen();
+    })();
+    </script>
+</body>
+</html>
