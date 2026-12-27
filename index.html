@@ -912,6 +912,44 @@
                 const appleIcon = document.createElement('link');
                 appleIcon.rel = 'apple-touch-icon';
                 appleIcon.sizes = '180x180';
+                appleIcon.href = iconUrl;
+                document.head.appendChild(appleIcon);
+
+                const manifest = {
+                    name: 'SHRI ji Dental Clinic',
+                    short_name: 'SHRI ji Dental',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0f766e',
+                    theme_color: '#0f766e',
+                    icons: [{ src: iconUrl, sizes: '180x180', type: 'image/png' }]
+                };
+                const mLink = document.createElement('link');
+                mLink.rel = 'manifest';
+                mLink.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+                document.head.appendChild(mLink);
+            }
+        } catch (e) {}
+
+        /* ==================== 3. ICONS & CONSTANTS ==================== */
+        const ICONS = {
+            home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>',
+            patients: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            appointments: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+            accounts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+            more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>',
+            sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+            moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+            lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+            wa: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.14-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>'
+        };
+
+        function apptBadge(st) {
+            if (st === 'Completed') return 'badge-success';
+            if (st === 'Cancelled') return 'badge-danger';
+            return 'badge-warn';
+        }
+
         const MED_HISTORY_OPTS = ['Diabetes', 'Hypertension/BP', 'Heart Disease', 'Asthma', 'Thyroid', 'Bleeding Disorder', 'Pregnancy/Lactation', 'Drug Allergy', 'Hepatitis/HIV', 'None'];
         const HABITS_OPTS = ['Tobacco/Gutkha', 'Smoking', 'Alcohol', 'Bruxism/Grinding', 'None'];
 
@@ -2691,6 +2729,15 @@
                 if (nextAction === 'consent' && savedId) {
                     ui.activePtId = savedId;
                     openConsentPreview(savedId, 'both');
+                }
+            }
+            else if (type === 'tooth') {
+                const p = db.patients.find(x => x.id === ui.activePtId);
+                if (p) {
+                    const num = form.dataset.tooth;
+                    p.toothChart = p.toothChart || {};
+                    p.toothChart[num] = { status: ui.pickedToothStatus || 'Healthy', note: String(fd.get('note') || '').trim() };
+                    saveDB(); closeModal(); renderProfile(); showToast('Tooth #' + num + ' updated');
                 }
             }
             else if (type === 'treatment') {
